@@ -1,123 +1,115 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Staj ve İş İlanı Panosu</title>
   <link rel="stylesheet" href="stil.css">
 </head>
 <body>
-  <header class="ust-bilgi">
-    <div class="konteyner">
+  <header class="site-baslik">
+    <div class="kapsayici">
       <h1>Staj ve İş İlanı Panosu</h1>
-      <p>Öğrenciler ve yeni mezunlar için güncel kariyer fırsatları</p>
+      <nav aria-label="Ana menü">
+        <a href="#ilanlar-bolumu">İlanlar</a>
+        <a href="#basvuru-bolumu">Başvuru</a>
+      </nav>
     </div>
   </header>
 
-  <main class="konteyner">
-    <!-- Arama ve Filtreleme Bölümü -->
-    <section aria-labelledby="filtre-baslik" class="filtre-alani">
-      <h2 id="filtre-baslik">İlanları Filtrele</h2>
-      <div class="filtre-kontrolleri">
-        <div class="form-grubu">
-          <label for="arama-kutusu">Pozisyon veya Şirket Ara</label>
-          <input type="search" id="arama-kutusu" placeholder="Örn: Frontend, Yazılım, Staj...">
-        </div>
+  <main class="kapsayici">
+    <section id="ilanlar-bolumu" aria-labelledby="ilanlar-baslik">
+      <div class="bolum-ust">
+        <h2 id="ilanlar-baslik">İlanlar</h2>
+        <span id="liste-sayisi" class="rozet">Başvuracaklarım: 0</span>
+      </div>
 
-        <div class="form-grubu">
-          <label for="tur-filtre">İlan Türü</label>
-          <select id="tur-filtre">
-            <option value="tumu">Tümü</option>
-            <option value="Staj">Staj</option>
-            <option value="Tam Zamanlı">Tam Zamanlı</option>
-            <option value="Yarı Zamanlı">Yarı Zamanlı</option>
+      <div class="suzgec-paneli">
+        <div class="alan-grubu">
+          <label for="alan">Alan</label>
+          <select id="alan" name="alan">
+            <option value="">Tüm alanlar</option>
+            <option value="on-yuz">Ön yüz</option>
+            <option value="arka-uc">Arka uç</option>
+            <option value="veri">Veri</option>
+            <option value="sistem">Sistem</option>
           </select>
         </div>
 
-        <div class="form-grubu">
-          <label for="calisma-filtre">Çalışma Şekli</label>
-          <select id="calisma-filtre">
-            <option value="tumu">Tümü</option>
-            <option value="Uzaktan">Uzaktan</option>
-            <option value="Hibrit">Hibrit</option>
-            <option value="Ofisten">Ofisten</option>
-          </select>
+        <div class="alan-grubu">
+          <label for="arama">Ara (Pozisyon veya firma)</label>
+          <input type="search" id="arama" name="arama" placeholder="Örn: staj, Martı, veri...">
         </div>
       </div>
+
+      <p id="durum" role="status"></p>
+      <ul id="ilanlar"></ul>
     </section>
 
-    <!-- Yeni İlan Ekleme Formu -->
-    <section aria-labelledby="form-baslik" class="form-alani">
-      <h2 id="form-baslik">Yeni İlan Ekle</h2>
-      <form id="ilan-formu" novalidate>
+    <section id="basvuru-bolumu" aria-labelledby="basvuru-baslik">
+      <h2 id="basvuru-baslik">Başvuru</h2>
+      <form id="basvuru" class="form-karti">
         <div class="form-satir">
-          <div class="form-grubu">
-            <label for="pozisyon">Pozisyon Adı *</label>
-            <input type="text" id="pozisyon" name="pozisyon" required placeholder="Örn: Frontend Geliştirici Stajyeri">
+          <div class="alan-grubu">
+            <label for="ad-soyad">Ad soyad</label>
+            <input type="text" id="ad-soyad" name="ad-soyad" required>
           </div>
 
-          <div class="form-grubu">
-            <label for="sirket">Şirket Adı *</label>
-            <input type="text" id="sirket" name="sirket" required placeholder="Örn: TeknoYazılım A.Ş.">
+          <div class="alan-grubu">
+            <label for="eposta">E-posta</label>
+            <input type="email" id="eposta" name="eposta" required>
           </div>
         </div>
 
         <div class="form-satir">
-          <div class="form-grubu">
-            <label for="konum">Konum *</label>
-            <input type="text" id="konum" name="konum" required placeholder="Örn: İstanbul / Sakarya">
+          <div class="alan-grubu">
+            <label for="telefon">Cep telefonu</label>
+            <input
+              type="tel"
+              id="telefon"
+              name="telefon"
+              pattern="05[0-9]{9}"
+              placeholder="05XXXXXXXXX"
+              title="05 ile başlayan 11 haneli rakam giriniz (örnek: 05321234567)"
+              required
+            >
           </div>
 
-          <div class="form-grubu">
-            <label for="ilan-turu">İlan Türü *</label>
-            <select id="ilan-turu" name="ilanTuru" required>
-              <option value="">Seçiniz...</option>
-              <option value="Staj">Staj</option>
-              <option value="Tam Zamanlı">Tam Zamanlı</option>
-              <option value="Yarı Zamanlı">Yarı Zamanlı</option>
-            </select>
-          </div>
-
-          <div class="form-grubu">
-            <label for="calisma-sekli">Çalışma Şekli *</label>
-            <select id="calisma-sekli" name="calismaSekli" required>
-              <option value="">Seçiniz...</option>
-              <option value="Uzaktan">Uzaktan</option>
-              <option value="Hibrit">Hibrit</option>
-              <option value="Ofisten">Ofisten</option>
-            </select>
+          <div class="alan-grubu">
+            <label for="baglanti">GitHub ya da CV bağlantınız</label>
+            <input type="url" id="baglanti" name="baglanti" placeholder="https://github.com/..." required>
           </div>
         </div>
 
-        <div class="form-grubu">
-          <label for="aciklama">İlan Açıklaması ve Aranan Nitelikler *</label>
-          <textarea id="aciklama" name="aciklama" rows="3" required placeholder="Kısa görev tanımı ve beklentiler..."></textarea>
+        <div class="alan-grubu">
+          <label for="ilgi-alani">İlgilendiğiniz alan</label>
+          <select id="ilgi-alani" name="ilgi-alani" required>
+            <option value="">Seçiniz</option>
+            <option value="on-yuz">Ön yüz</option>
+            <option value="arka-uc">Arka uç</option>
+            <option value="veri">Veri</option>
+            <option value="sistem">Sistem</option>
+          </select>
         </div>
 
-        <div id="form-mesaj" role="status" aria-live="polite"></div>
+        <div class="onay-grubu">
+          <input type="checkbox" id="onay" name="onay" required>
+          <label for="onay">Bilgilerimin bu başvuru için kullanılmasını kabul ediyorum.</label>
+        </div>
 
-        <button type="submit" class="btn-birincil">İlanı Yayınla</button>
+        <button type="submit" class="btn-ana">Başvuruyu Gönder</button>
+        <p id="basvuru-ileti" role="status"></p>
       </form>
-    </section>
-
-    <!-- İlan Listesi Bölümü -->
-    <section aria-labelledby="liste-baslik" class="liste-alani">
-      <div class="liste-ust">
-        <h2 id="liste-baslik">Güncel İlanlar</h2>
-        <span id="ilan-sayaci" aria-live="polite">0 ilan listeleniyor</span>
-      </div>
-      <div id="ilan-listesi" class="ilan-izgarasi">
-        <!-- JavaScript (app.js) ilan kartlarını buraya ekleyecek -->
-      </div>
     </section>
   </main>
 
-  <footer class="alt-bilgi">
-    <div class="konteyner">
-      <p>&copy; 2026 Staj ve İş İlanı Panosu — Web Teknolojileri Dönem Projesi</p>
+  <footer class="site-alt">
+    <div class="kapsayici">
+      <p>Elzem KARAMIK · 2026</p>
     </div>
   </footer>
 
+  <script src="form.js" defer></script>
   <script type="module" src="app.js"></script>
 </body>
 </html>

@@ -1,19 +1,18 @@
 # Staj ve İş İlanı Panosu
 
-Öğrenciler ve yeni mezunlar için güncel staj ve iş fırsatlarının listelenebildiği, filtrelenebildiği ve yeni ilanların eklenip yönetilebildiği modern, duyarlı (responsive) bir web uygulamasıdır.
+**Hazırlayan:** Elzem KARAMIK  
+**Canlı Site (GitHub Pages):** https://elzemkaramik.github.io/webtek-ilan-panosu/
 
-🔗 **Canlı Demo:** [https://elzemkaramik.github.io/webtek-ilan-panosu/](https://elzemkaramik.github.io/webtek-ilan-panosu/)
+## Adımlar
+- **Adım 0:** `webtek-ilan-panosu` deposu oluşturuldu ve GitHub Pages yayına alındı.
+- **Adım 1:** `index.html` dosyasında `header`, `nav`, `main`, `section` ve `footer` ile anlamsal sayfa iskeleti kuruldu.
+- **Adım 2:** `#basvuru` başvuru formu, HTML5 doğrulama öznitelikleri (`required`, `pattern`, `url`) ve `form.js` ile gönderim yönetimi eklendi.
+- **Adım 3:** `stil.css` içinde `--ton: 13` ve `--ana` CSS özel değişkenleriyle öğrenci numarasına özel renk teması tanımlandı.
+- **Adım 4:** CSS Grid (`repeat(auto-fit, minmax(...))`) ile 375px genişlikte tek, geniş ekranda çoklu sütunlu duyarlı ilan ızgarası oluşturuldu.
+- **Adım 5:** `ilanlar.json` dosyasına 2 yeni ilan (id: 9 ve 10) eklendi; `fetch` ile veri çekme ve 4 durum yönetimi (`yukleniyor`, `bos`, `hata`, `veri`) tamamlandı.
+- **Adım 6:** `#alan` seçim kutusu ve `#arama` kutusu ile birlikte çalışan filtreleme ve arama eklendi.
+- **Adım 7:** Kartlara `.basvur` düğmesi, `#liste-sayisi` sayacı ve `localStorage` (`basvuracaklarim`) ile kalıcı liste özelliği eklendi.
+- **Adım 8:** Veri getirme fonksiyonu `veri.js` ES modülüne taşındı ve `app.js` içinde `import` edilerek `type="module"` ile bağlandı.
 
-## Özellikler
-- **Anlık Arama ve Çoklu Filtreleme:** Pozisyon adı, şirket veya konuma göre arama yapabilme; ilan türü (*Staj, Tam Zamanlı, Yarı Zamanlı*) ve çalışma şekline (*Uzaktan, Hibrit, Ofisten*) göre dinamik filtreleme.
-- **Yeni İlan Ekleme ve Doğrulama:** Zorunlu alan ve minimum karakter kontrolü yapan form aracılığıyla yeni ilan yayınlama.
-- **Kalıcı Veri Yönetimi (`localStorage`):** Eklenen ve silinen ilanların tarayıcı hafızasında saklanması.
-- **Erişilebilir ve Duyarlı Tasarım:** Semantik HTML5 etiketleri, ARIA canlı bölgeleri (`aria-live`) ve CSS Grid/Flexbox ile mobil, tablet ve masaüstü uyumluluğu.
-
-## Kullanılan Teknolojiler ve Mimari
-- **HTML5:** Semantik sayfa yapısı (`header`, `main`, `section`, `article`, `footer`).
-- **CSS3:** CSS değişkenleri (`:root`), duyarlı ızgara düzeni (`Grid`) ve esnek kutu modeli (`Flexbox`).
-- **JavaScript (ES6+ Modules):**
-  - `veri.js`: Varsayılan ilan verileri ve `localStorage` okuma/ekleme/silme işlemleri.
-  - `form.js`: Form doğrulama kuralları ve kullanıcı bildirim yönetimi.
-  - `app.js`: DOM manipülasyonu, filtreleme mantığı ve olay delegasyonu (*event delegation*).
+## Yapay Zekâ Kullanımı
+Bu projede yapay zekâ aracı; ödev yönergesindeki eksik ve farklı kısımların tespit edilmesi, `ilanlar.json` / `fetch` / ES modülü yapısının güncellenmesi ve dokümantasyonun düzenlenmesi amacıyla kullanılmıştır. Genel olarak ödev süreci boyunca yapılandırmada, kodlama hatalarında, hakimiyetimin yetersiz olduğu yerlerde vs için destek alınmıştır.
